@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>To do list</title>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <h2>To do list</h2>
+    <input type="text" id="todoInput" placeholder="New task" />
+    <button onclick="addTodo()">Add Tasks</button>
+    <button onclick="loadTasks()">Load Tasks</button>
+    <ul id="todoList"></ul>
+
+    <script>
+      const API_URL = "http://localhost:3000/todos";
+      // Load todos from server
+      async function loadTodos() {
+        const response = await fetch(API_URL);
+        const todos = await response.json();
+
+        const list = document.getElementById("todoList");
+        list.innerHTML = "";
+
+        todos.forEach((todo) => {
+          const li = document.createElement("li");
+          li.innerHTML = `
+          <span>${todo.text}</span>
+          <button onclick="deleteTodo(${todo.id})">Delete</button>
+        `;
+
+          list.appendChild(li);
+        });
+      }
+
+      // Add todo to server
+      async function addTodo() {
+        const input = document.getElementById("todoInput");
+        const text = input.value.trim();
+        if (!text) return;
+
+        await fetch(API_URL, {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ text }),
+        });
+
+        input.value = "";
+        loadTodos();
+      }
+
+      async function deleteTodo(id) {
+        await fetch(`${API_URL}/${id}`, {
+          method: "DELETE",
+        });
+        loadTodos();
+      }
+
+      loadTodos();
+    </script>
+  </body>
+</html>

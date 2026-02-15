@@ -8,8 +8,8 @@ body {
   font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
   line-height: 1.6;
   max-width: 1200px;
-  margin: 20px auto;
-  padding: 20px;
+  margin: 0px auto;
+  padding: 0px;
   color: #333;
   background-color: #eaced6;
 }
@@ -34,11 +34,15 @@ header {
   display: block;
   unicode-bidi: isolate;
 }
-
-/* Navigation */
-.about {
-  padding: 4rem 0;
+.header-logo {
+  font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif
+  font-size: 40px;
+  text-align: center;
+  padding: 150px 0px;
+  margin: 0;
 }
+/* Navigation */
+
 
 nav {
   position: sticky;
@@ -51,36 +55,27 @@ nav {
   display: flex;
   justify-content: center;
   list-style: none;
-  color: rgb(67, 67, 126);
+  margin: 0;
+  padding: 0;
 }
 
-.navbar .container {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-}
-
-.nav-links-item {
-  display: flex;
-  list-style: none;
-  gap: 2rem;
-}
-
-.main-nav-link a {
+.main-nav-link {
+  display: block;
   color: rgb(139, 241, 207);
+  font-size: 16px;
   background-color: #f1b6c0;
   text-decoration: none;
+  padding: 10px 25px;
   transition: color 0.3s;
 }
 
-.main-nav-link a:hover {
+.main-nav-link:hover {
   color: #00d4ff;
 }
 
-@media (max-width: 768px) {
-  .nav-links {
-    gap: 1rem;
-    font-size: 0.9rem;
+@media (min-width: 900px) {
+  .main-nav-link {
+    font-size: 32px;
   }
 }
 
@@ -160,7 +155,6 @@ button:hover {
 
 ul li {
   list-style: none;
-  color: #f1b6c0;
   display: flex;
   align-items: center;
   justify-content: space-between;
